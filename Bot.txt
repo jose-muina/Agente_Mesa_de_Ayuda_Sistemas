@@ -1,0 +1,67 @@
+streamlit run "c:/Instituto Beltran/ChatBot_Streamlit.py" 
+(Starter cambiar ruta del archivo a donde este almacenado el bot y la BC)
+
+El bot comienza pidiendo un usuario para poder luego guardar el registro y poder identificar quien hizo la consulta, que problema tenia y que procedimiento se realizo.
+
+Luego se puede realizar una consulta o se puede ingresar a un menu de opciones mediante la palabra 'ayuda'
+Se despliega un menu donde el usuario puede elegir según el tipo de consulta cual es su problema y el bot le da al menos dos opciones para formular la pregunta.
+
+
+Se añade que tipos de consultas se pueden formular (Son consultas mas bien genéricas no es muy flexible)
+
+🌐 Conectividad: 'sin internet', 'no anda internet'
+	-No me anda internet 
+	-No tengo internet
+	-No funciona internet
+
+
+📶 Redes WiFi: 'wifi sector', 'contraseña wifi'
+	-Sin wifi en el sector
+	-Wifi Sector
+	-Contraseña Wifi
+
+🏢 **Internet Masivo:** 'sin internet en el piso', 'corte general'
+	-Sin internet en el piso
+	-Todos sin internet
+	-Corte general
+
+📁 Servidores: 'carpeta compartida', 'no entra al servidor'
+	- No entra en el servidor
+	- Carpeta compartida
+	
+🔒 VPN: 'error vpn', 'la vpn no funciona'
+	- VPN caída (En este caso es masivo)
+	- Nadie con VPN (Masivo)	
+	- Error VPN (Individual)
+	- La VPN no funciona (Individual)
+
+🖨️ Impresoras: 'no puedo imprimir'
+	- Impresora no responde
+	- No puedo imprimir
+	- Impresora desconectada
+
+🐌 Rendimiento: 'internet lento', 'se corta internet'
+	- Internet lento
+	- Navegación lenta
+	- La pagina tarda en cargar
+
+El bot discrimina el alcance del problema, es decir determina si afecta a un usuario particular o a todos (Casos VPN , Wifi del sector, masivo o individual)
+
+En base a la pregunta da una posible solución autoejecutable en muchos de los casos y en caso de no resolverse se deriva al area técnica. El usuario recibirá un numero de ticket que deja constancia de su error.
+
+Una vez realizada la consulta se guarda un registro en un JSON ruteado en la misma carpeta donde esta el archivo original o la interfaz de streamlit permite realizar una descarga del mismo que se almacenara originalmente en descargas. En dicho archivo se puede ver la hora y fecha de consulta, quien la hizo y cual fue, la gravedad del caso, la resolución tomada o el estado de la misma.
+
+Cada caso tiene preasignado un nivel de gravedad que va de P1 a P4, un id asignado que categoriza el tipo de consulta o el area correspondiente, una breve descripción del problema una, serie de claves que funcionan como filtros para determinar el tipo de consulta y preguntas filtro para evitar falsos positivos
+
+-P1 Critica
+-P2 Alta
+-P3 Media
+-P4 Baja
+
+===========================================================================================================================
+**LOGICA**
+
+Existen algunas funciones que normalizan el texto para que el bot pueda procesarlo como puede ser un diccionario de sinomimos para ciertas palabras clave, un conjunto de inteciones que da mas alternativas al "si o no" del usuario, una limpieza de texto, la cual se encarga de eliminar los tildes, los caracteres especiales y pasa a minúsculas la entrada del usuario
+
+Se utiliza un motor de resolución basado en reglas y mapeo de palabras clave. El sistema usa una base de conocimientos estructurada que almacena los problemas mas comunes del area de soporte.
+Y se utiliza una pregunta filtro para evitar falsos positivos (Validación de condición o Arbol de decision guiado) lo que hace que el usuario ejecute el troubleshootin básico antes de gastar recursos de soporte. De esta manera brinda una resolución orientada a la autogestion.
